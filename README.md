@@ -172,6 +172,10 @@ Add your domain under **Settings → Domains**.
 
 ---
 
+## Privacy
+
+What stays on your device, what is sent and where: see the policy. Privacy policy: <https://kanbicards.monco.io/privacy.html>
+
 ## License
 
 MIT — do what you want, just don't sell it as your own SaaS.
