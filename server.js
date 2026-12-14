@@ -26,5 +26,5 @@ export function createApp(opts = {}) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const PORT = process.env.PORT || 3000;
-  createApp().listen(PORT, () => console.log(`kanbi.cards running on port ${PORT} (landing: index.html · app: app.html)`));
+  createApp().listen(PORT, () => console.log(`Kanbi Cards running on port ${PORT} (landing: index.html · app: app.html)`));
 }

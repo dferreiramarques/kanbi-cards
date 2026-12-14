@@ -1,14 +1,12 @@
-# kanbi.cards
+# Kanbi Cards
 
 > A kamishibai board for individuals and teams. Flip cards from red to green as you complete tasks. Auto-resets at the start of each cycle.
-
-![kanbi cards screenshot](https://kanbi.cards/screenshot.png)
 
 ## What is this?
 
 Kamishibai is a lean management technique where physical cards signal task status — red means pending, green means done. This is a digital version built for weekly, monthly, and annual task cycles. The visual language is harmonized with the **[monco.io](https://www.monco.io) suite** (Roadmaps style: Inter + JetBrains Mono, zinc surfaces, Aura-like tokens) with Kanbi's own violet accent, light/dark theme and owner filtering.
 
-**Live:** [kanbi.cards](https://kanbi.cards)
+**Live:** [kanbicards.monco.io](https://kanbicards.monco.io)
 
 ---
 
@@ -16,7 +14,7 @@ Kamishibai is a lean management technique where physical cards signal task statu
 
 Boards live in the browser. When someone signs in with Google, they are also saved in that person's own Google Drive (a private app folder), so they follow the user across devices. The server stores nothing: it only serves the pages and exchanges Google tokens (`auth.js`, a refresh token in an encrypted httpOnly cookie). It is the same method as the other nimble apps; see the [nimble starter](https://github.com/dferreiramarques/nimble-starter).
 
-To enable it, set these variables on the host (Render): `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `COOKIE_SECRET` (a long random string) and `PUBLIC_URL` (e.g. `https://kanbi.cards`). In Google Cloud: enable the Drive API, add the scope `.../auth/drive.appdata` to the consent screen and `<site>/auth/callback` to the OAuth client's redirect URIs. Without them the app keeps working locally, exactly as before.
+To enable it, set these variables on the host (Render): `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `COOKIE_SECRET` (a long random string) and `PUBLIC_URL` (e.g. `https://kanbicards.monco.io`). In Google Cloud: enable the Drive API, add the scope `.../auth/drive.appdata` to the consent screen and `<site>/auth/callback` to the OAuth client's redirect URIs. Without them the app keeps working locally, exactly as before.
 
 `drive.js` is the sync module (the safety rules are tested in `test/drive.test.js`); `kanbi-sync.js` maps the `kanbi_*` browser storage keys to and from the synced document. `npm test` runs the sign-in loop against a fake Google and the sync rules against a fake Drive.
 
@@ -28,7 +26,7 @@ Kanbi Cards is **free and takes no payments**: there is no Pro tier, no checkout
 
 ## Monco.io suite
 
-Kanbi Cards is part of the **[monco.io](https://www.monco.io) suite** together with [Roadmaps](https://roadmaps.monco.io) and [Taskboards](https://taskboards.monco.io). All products share the same design system: `product-page.css` defines the shared tokens (Inter + JetBrains Mono, zinc surfaces, Aura-like radii 6/8/12/16px, soft shadows, 3px focus rings) and each product only overrides its accent in its own pages — Kanbi's accent is **violet**. kanbi.cards follows the suite's layout too: a product page at `/` (landing) and the board app at `/app.html`.
+Kanbi Cards is part of the **[monco.io](https://www.monco.io) suite** together with [Roadmaps](https://roadmaps.monco.io) and [Taskboards](https://taskboards.monco.io). All products share the same design system: `product-page.css` defines the shared tokens (Inter + JetBrains Mono, zinc surfaces, Aura-like radii 6/8/12/16px, soft shadows, 3px focus rings) and each product only overrides its accent in its own pages — Kanbi's accent is **violet**. Kanbi Cards follows the suite's layout too: a product page at `/` (landing) and the board app at `/app.html`.
 
 ---
 
@@ -121,7 +119,7 @@ Click **Deploy** — live in ~2 minutes at `kanbi-cards.onrender.com`.
 
 ### 5. Add domain (when ready)
 
-Render Dashboard → your service → **Custom Domains** → add `kanbi.cards`
+Render Dashboard → your service → **Custom Domains** → add your domain (the live site uses `kanbicards.monco.io`)
 
 ---
 
@@ -157,7 +155,7 @@ Add your domain under **Settings → Domains**.
 |---|---|
 | Vercel / Render / Railway | Free tier covers low traffic |
 | Google SSO | Free |
-| Domain (kanbi.cards) | ~€35/year |
+| Domain (kanbicards.monco.io) | Subdomain of monco.io, no extra cost |
 
 **No per-transaction costs anymore — the app doesn't take payments.**
 
